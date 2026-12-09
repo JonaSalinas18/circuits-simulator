@@ -1,0 +1,5 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY circuit_calculator.py .
+ENTRYPOINT ["python", "/app/circuit_calculator.py"]
