@@ -27,7 +27,8 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/data" circuits-simulator /d
 | `voltage_volts` | Finite source voltage |
 | `resistors` | Non-empty array of resistor objects |
 
-Each resistor has a unique, non-empty string `id` and a finite
+Each resistor has a unique, non-empty string `id` (leading and trailing
+whitespace is ignored) and a finite
 `resistance_ohms` greater than zero. To connect the same resistors in parallel,
 change `type` from `series` to `parallel`.
 
@@ -39,7 +40,7 @@ With a negative source voltage, resistor voltages and
 currents are negative, and dissipated power is positive.
 
 The included [circuit.json](circuit.json) describes a 12 V series circuit with
-an equivalent resistance of 12 Ω and a total current of 1 A.
+a 4 Ω and an 8 Ω resistor.
 
 | ID | Resistance (Ω) | Voltage (V) | Current (mA) | Power (W) |
 | --- | ---: | ---: | ---: | ---: |
