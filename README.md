@@ -6,7 +6,8 @@ connected to resistors in either series or parallel. The calculator uses the Pyt
 ## Run locally
 
 ```sh
-python3 circuit_calculator.py circuit.json results.csv
+python3 circuit_calculator.py series_example.json series_results.csv
+python3 circuit_calculator.py parallel_example.json parallel_results.csv
 ```
 
 ## Run with Docker
@@ -16,10 +17,13 @@ container can read the input and write the CSV back to your machine.
 
 ```sh
 docker build -t circuits-simulator .
-docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/data" circuits-simulator /data/circuit.json /data/results.csv
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/data" circuits-simulator /data/series_example.json /data/series_results.csv
 ```
 
 ## Input
+
+The repository includes a [series example](series_example.json) and a
+[parallel example](parallel_example.json).
 
 | Field | Value |
 | --- | --- |
@@ -39,7 +43,7 @@ power for each resistor in input order, rounded to at most three decimal places.
 With a negative source voltage, resistor voltages and
 currents are negative, and dissipated power is positive.
 
-The included [circuit.json](circuit.json) describes a 12 V series circuit with
+The series example describes a 12 V circuit with
 a 4 Ω and an 8 Ω resistor.
 
 | ID | Resistance (Ω) | Voltage (V) | Current (mA) | Power (W) |
