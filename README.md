@@ -46,3 +46,12 @@ a 4 Ω and an 8 Ω resistor.
 | --- | ---: | ---: | ---: | ---: |
 | R1 | 4 | 4 | 1000 | 4 |
 | R2 | 8 | 8 | 1000 | 8 |
+
+## Tests
+
+Run with
+
+```sh
+pip install pytest
+python3 -m pytest
+```
