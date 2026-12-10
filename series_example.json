@@ -1,0 +1,8 @@
+{
+  "type": "series",
+  "voltage_volts": 12,
+  "resistors": [
+    {"id": "R1", "resistance_ohms": 4},
+    {"id": "R2", "resistance_ohms": 8}
+  ]
+}
