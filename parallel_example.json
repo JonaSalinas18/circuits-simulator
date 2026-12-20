@@ -1,0 +1,10 @@
+{
+  "type": "parallel",
+  "voltage_volts": 58,
+  "resistors": [
+    {"id": "R1", "resistance_ohms": 100},
+    {"id": "R2", "resistance_ohms": 220},
+    {"id": "R3", "resistance_ohms": 340},
+    {"id": "R4", "resistance_ohms": 100}
+  ]
+}
