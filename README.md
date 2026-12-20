@@ -51,6 +51,17 @@ a 4 Ω and an 8 Ω resistor.
 | R1 | 4 | 4 | 1000 | 4 |
 | R2 | 8 | 8 | 1000 | 8 |
 
+## Project structure
+
+| File | Purpose |
+| --- | --- |
+| `circuit_calculator.py` | Command-line entry point |
+| `circuits/models.py` | Circuit and resistor data models, constants and errors |
+| `circuits/input.py` | JSON loading and input validation |
+| `circuits/calculation.py` | Equivalent resistance, voltage, current and power calculations |
+| `circuits/output.py` | CSV writing and number formatting |
+| `tests/test_circuit_calculator.py` | Tests for the calculator |
+
 ## Tests
 
 Run with

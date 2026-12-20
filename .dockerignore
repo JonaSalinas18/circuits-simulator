@@ -1,3 +1,5 @@
 *
 !circuit_calculator.py
+!circuits/
+!circuits/*.py
 !Dockerfile
