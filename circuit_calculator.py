@@ -6,6 +6,7 @@ import json
 import math
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TypedDict
 
 SERIES = "series"
 PARALLEL = "parallel"
@@ -43,7 +44,18 @@ class ResistorResult:
 # --------------------------------------------------------------------------
 
 
-def read_number(value: object, field: str) -> float:
+class ResistorInput(TypedDict):
+    id: str
+    resistance_ohms: int | float
+
+
+class CircuitInput(TypedDict):
+    type: str
+    voltage_volts: int | float
+    resistors: list[ResistorInput]
+
+
+def read_number(value: int | float, field: str) -> float:
     """Return value as a finite float; booleans and non-numbers are rejected."""
     if type(value) not in (int, float):
         raise CircuitError(f"{field} must be a number, got {value!r}.")
@@ -59,7 +71,7 @@ def read_number(value: object, field: str) -> float:
     return number
 
 
-def parse_resistor(item: object, index: int) -> Resistor:
+def parse_resistor(item: ResistorInput, index: int) -> Resistor:
     """Validate one entry of the "resistors" array."""
     field = f"resistors[{index}]"
     if not isinstance(item, dict):
@@ -79,7 +91,7 @@ def parse_resistor(item: object, index: int) -> Resistor:
     return Resistor(resistor_id.strip(), resistance)
 
 
-def parse_circuit(data: object) -> Circuit:
+def parse_circuit(data: CircuitInput) -> Circuit:
     """Validate the decoded JSON document and build a Circuit from it."""
     if not isinstance(data, dict):
         raise CircuitError("Input must be a JSON object.")
